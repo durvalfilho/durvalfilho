@@ -8,3 +8,6 @@ const navegador =
 if (fs.existsSync(navegador)) {
   Config.setBrowserExecutable(navegador);
 }
+
+// Imagens, músicas e fontes ficam na pasta "assets" (use staticFile("nome.png")).
+Config.setPublicDir("../assets");
