@@ -3,7 +3,7 @@
   "private": true,
   "scripts": {
     "estudio": "remotion studio",
-    "renderizar": "remotion render Ola ../entregas/ola.mp4"
+    "renderizar": "remotion render Ola ../4-entregas/ola.mp4"
   },
   "dependencies": {
     "@remotion/cli": "4.0.545",
