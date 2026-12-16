@@ -11,12 +11,8 @@
       "date": "hoje"
     },
     {
-      "message": "tutorial aberto: perfil-em-quadrados",
+      "message": "no ar: robô de notícias de programação",
       "date": "dez 2026"
-    },
-    {
-      "message": "automações com n8n e agentes de IA",
-      "date": "2026"
     },
     {
       "message": "bacharel em Engenharia de Software",
@@ -128,6 +124,25 @@
       "language": "Astro",
       "tags": [
         "no ar"
+      ]
+    },
+    {
+      "name": "Robô de notícias",
+      "url": "https://durvalfilho.github.io/robo-de-noticias/",
+      "description": "Programação em português, de hora em hora.",
+      "language": "JavaScript",
+      "tags": [
+        "no ar",
+        "código aberto"
+      ]
+    },
+    {
+      "name": "Perfil em quadrados",
+      "url": "https://github.com/durvalfilho/perfil-em-quadrados",
+      "description": "Modelo e tutorial deste perfil.",
+      "language": "JavaScript",
+      "tags": [
+        "código aberto"
       ]
     }
   ],
