@@ -62,6 +62,9 @@ class Card {
       : `<g fill="none" stroke="${color}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${line ?? LINE_ICONS.default}</g>`;
     return `<g transform="translate(${r2(x)} ${r2(y)}) scale(${k})">${inner}</g>`;
   }
+  title(name, cmd = '') {
+    return this.add(this.sq(36, 35, 14, this.t.accent), this.text(62, 50, name, { size: 24, bold: true }), this.text(62 + name.length * 14.4 + 18, 50, cmd, { size: 19, fill: this.t.sub }));
+  }
   sample() {
     if (!SAMPLE) return this;
     const s = 'Dados de exemplo';
@@ -204,9 +207,9 @@ const CARDS = {
         c.add(`<g class="f" ${dl(k * 0.04)}>${Object.entries(shades).map(([f, cells]) => squares(cells, S, f)).join('')}</g>`);
     }
     const name = cfg.headerName.toUpperCase().normalize('NFD').replace(/[̀-ͯ]/g, '').slice(0, 8);
-    const gx = 440, gy = 44, gp = 17, gs = 14, COLS = 47, ROWS = 11, left = Math.floor((COLS - (name.length * 6 - 1)) / 2);
+    const gx = 440, gy = 40, left = 2, COLS = name.length * 6 + 3, ROWS = 9, gp = r2(Math.min(26, 806 / COLS)), gs = r2(gp * 0.84);
     const lit = new Set();
-    [...name].forEach((ch, n) => (PX[ch] ?? PX[' ']).split(' ').forEach((row, y) => [...row].forEach((b, x) => b === '1' && lit.add(`${left + n * 6 + x},${y + 2}`))));
+    [...name].forEach((ch, n) => (PX[ch] ?? PX[' ']).split(' ').forEach((row, y) => [...row].forEach((b, x) => b === '1' && lit.add(`${left + n * 6 + x},${y + 1}`))));
     const rand = rng(42), base = [], noise = [[], [], [], []], cells = [];
     for (let x = 0; x < COLS; x++) for (let y = 0; y < ROWS; y++) {
       const p = [gx + x * gp, gy + y * gp];
@@ -215,7 +218,7 @@ const CARDS = {
       if (lit.has(`${x},${y}`)) cells.push([x, ...p]);
     }
     c.css += `.n{opacity:0;animation:n 14s infinite}@keyframes n{0%{opacity:0}2%,9%{opacity:1}20%,97%{opacity:0}to{opacity:0}}` +
-      `.w{opacity:0;animation:w 14s infinite}@keyframes w{0%,26%{opacity:0;transform:translateX(0)}27%{opacity:.75}40%{opacity:.75;transform:translateX(980px)}41%,60%{opacity:0;transform:translateX(0)}61%{opacity:.75}74%{opacity:.75;transform:translateX(980px)}75%,to{opacity:0;transform:translateX(980px)}}`;
+      `.w{opacity:0;animation:w 14s infinite}@keyframes w{0%,26%{opacity:0;transform:translateX(0)}27%{opacity:.75}40%{opacity:.75;transform:translateX(1000px)}41%,60%{opacity:0;transform:translateX(0)}61%{opacity:.75}74%{opacity:.75;transform:translateX(1000px)}75%,to{opacity:0;transform:translateX(1000px)}}`;
     c.add(squares(base, gs, t.sq[0]));
     noise.forEach((n, i) => c.add(squares(n, gs, t.sq[i + 1], `class="n" ${dl(i * 0.1)}`)));
     const nameFill = th === 'dark' ? t.sq[4] : t.sq[3];
@@ -223,25 +226,27 @@ const CARDS = {
     c.add(`<defs><linearGradient id="g"><stop offset="0" stop-color="${t.sweep}" stop-opacity="0"/><stop offset=".5" stop-color="${t.sweep}"/><stop offset="1" stop-color="${t.sweep}" stop-opacity="0"/></linearGradient>` +
       `<clipPath id="k"><path d="${cells.map(([, x, y]) => `M${x} ${y}h${gs}v${gs}h-${gs}z`).join('')}"/></clipPath></defs>` +
       `<g clip-path="url(#k)"><rect class="w" x="${gx - 170}" y="${gy}" width="150" height="${ROWS * gp}" fill="url(#g)"/></g>`);
-    const W = 1250 - gx;
-    c.add(c.text(gx, 288, cfg.role, { size: fit(cfg.role, 36, W), bold: true }));
-    c.add(c.text(gx, 328, cfg.tagline, { size: fit(cfg.tagline, 24, W), fill: t.sub }));
-    c.add(c.sq(gx, 360, 14, t.sq[3]), c.text(gx + 26, 375, `${cfg.fullName}  ·  ${cfg.location}`, { size: fit(`${cfg.fullName}  ·  ${cfg.location}`, 24, W - 26), fill: t.text }));
+    const W = 1246 - gx, base2 = gy + ROWS * gp;
+    c.add(c.text(gx, base2 + 64, cfg.role, { size: fit(cfg.role, 34, W), bold: true }));
+    c.add(c.sq(gx, base2 + 94, 14, t.accent), c.text(gx + 26, base2 + 109, cfg.location, { size: 24, fill: t.sub }));
     return c;
   },
 
   about(th) {
-    const n = cfg.about.length, RP = 66, c = new Card(th, 1280, 96 + n * RP, `Sobre: ${cfg.about.map((a) => `${a.message} (${a.date})`).join('; ')}`), { t } = c;
-    c.add(c.text(36, 52, '$', { size: 24, fill: t.accent, bold: true }), c.text(64, 52, 'git log --graph', { size: 24, bold: true }));
+    const n = cfg.about.length, RP = 54, c = new Card(th, 1280, 92 + n * RP + 8, `Sobre: ${cfg.about.map((a) => `${a.message} (${a.date})`).join('; ')}`), { t } = c;
+    c.title('sobre', 'git log --graph');
+    const y0 = 112;
+    // Linha do tempo: um trecho entre cada commit, desenhado de cima para baixo.
+    c.css += `.l{transform-box:fill-box;transform-origin:top;animation:l ${c.loop}s infinite backwards}@keyframes l{0%{opacity:0;transform:scaleY(0)}1%{opacity:1}5%,93%{opacity:1;transform:scaleY(1)}97%,to{opacity:0;transform:scaleY(1)}}`;
     cfg.about.forEach((a, i) => {
-      const y = 110 + i * RP, at = 0.2 + i * 0.5, head = i === 0;
-      c.add(c.sq(36, y - 11, 22, head ? t.accent : t.sq[3], `class="p" ${dl(at)}`));
-      if (i < n - 1) for (let k = 0; k < 4; k++) c.add(c.sq(43, y + 16 + k * 10.5, 8, t.sq[2], `class="p" ${dl(at + 0.1 + k * 0.1)}`));
-      const hash = createHash('sha1').update(a.message + a.date).digest('hex').slice(0, 7);
-      let x = 84, g = c.text(x, y + 9, hash, { size: 24, fill: t.accent }); x += 7 * 14.4 + 20;
-      if (head) { g += c.text(x, y + 9, '(HEAD -> main)', { size: 24, fill: t.accent, bold: true }); x += 14 * 14.4 + 20; }
-      g += c.text(x, y + 9, a.message, { size: fit(a.message, 24, 1244 - a.date.length * 14.4 - 24 - x) });
-      g += c.text(1244, y + 9, a.date, { size: 24, fill: t.sub, anchor: 'end' });
+      const y = y0 + i * RP, at = 0.2 + i * 0.4, head = i === 0;
+      if (i < n - 1) c.add(`<rect class="l" ${dl(at + 0.1)} x="45" y="${y + 9}" width="3" height="${RP - 18}" fill="${t.accent}"/>`);
+      c.add(head ? `<rect class="p" ${dl(at)} x="39.500" y="${y - 7}" width="14" height="14" rx="3" fill="${t.card}" stroke="${t.accent}" stroke-width="3"/>` : c.sq(38, y - 8.5, 17, t.accent, `class="p" ${dl(at)}`));
+      const hash = createHash('sha1').update(a.message + a.date).digest('hex').slice(0, 7), S = 22, w = S * CW;
+      let x = 80, g = c.text(x, y + 8, hash, { size: S, fill: t.sub }); x += 8 * w;
+      if (head) { g += c.text(x, y + 8, '(HEAD → main)', { size: S, fill: t.accent, bold: true }); x += 14 * w; }
+      g += c.text(x, y + 8, a.message, { size: fit(a.message, S, 1244 - a.date.length * w - 24 - x), bold: true });
+      g += c.text(1244, y + 8, a.date, { size: 20, fill: t.sub, anchor: 'end' });
       c.add(`<g class="f" ${dl(at + 0.1)}>${g}</g>`);
     });
     return c;
@@ -250,7 +255,7 @@ const CARDS = {
   stack(th) {
     const list = cfg.stack.slice(0, 16), rows = Math.ceil(list.length / 8), S = 142, G = 12;
     const c = new Card(th, 1280, 80 + rows * (S + G) + 18, `Stack: ${list.map((s) => s.name).join(', ')}`), { t } = c;
-    c.add(c.text(36, 52, '$', { size: 24, fill: t.accent, bold: true }), c.text(64, 52, 'ls ./stack', { size: 24, bold: true }));
+    c.title('stack', `ls ~/stack | wc -l  ${list.length}`);
     list.forEach((s, i) => {
       const x = 30 + (i % 8) * (S + G), y = 80 + Math.floor(i / 8) * (S + G);
       c.add(`<g class="x" ${dl(0.2 + i * 0.12)}><rect x="${x}" y="${y}" width="${S}" height="${S}" rx="14" fill="${t.sq[0]}"/>${c.icon(s.icon, x + S / 2 - 29, y + 24, 58, brandColor(s, t))}` +
@@ -339,10 +344,7 @@ const CARDS = {
   },
 
   projects(th) {
-    const c = new Card(th, 1280, 88, 'Projetos'), { t } = c, rand = rng(9);
-    c.add(c.text(36, 53, '$', { size: 24, fill: t.accent, bold: true }), c.text(64, 53, 'ls ./projetos', { size: 24, bold: true }));
-    for (let i = 0; i < 46; i++) for (let r = 0; r < 2; r++) c.add(c.sq(330 + i * 20, 26 + r * 20, 16, t.sq[Math.floor(rand() * 5)], `class="p" ${dl(0.1 + i * 0.04 + r * 0.05)}`));
-    return c;
+    return new Card(th, 1280, 84, 'Projetos').title('projetos', `ls ~/projetos | wc -l  ${cfg.projects.length}`);
   },
 
   footer(th) {
@@ -357,6 +359,21 @@ const CARDS = {
   },
 };
 
+cfg.projects.forEach((p, i) => {
+  CARDS[`project-${i + 1}`] = (th) => {
+    const c = new Card(th, 630, 190, `${p.name}: ${p.description}`), { t } = c, d = i * 0.2;
+    c.add(c.sq(30, 34, 18, t.accent, `class="p" ${dl(0.2 + d)}`), c.text(62, 52, p.name, { size: 28, bold: true }));
+    c.add(`<g class="f" ${dl(0.4 + d)}>${c.text(30, 98, p.description, { size: fit(p.description, 22, 570), fill: t.sub })}</g>`);
+    let x = 30;
+    c.add(c.sq(x, 139, 15, t.sq[3], `class="p" ${dl(0.6 + d)}`), c.text(x + 25, 153, p.language, { size: 20 })); x += 25 + p.language.length * 12 + 22;
+    p.tags.forEach((tag, k) => {
+      const w = tag.length * 12 + 24;
+      c.add(`<g class="x" ${dl(0.7 + d + k * 0.15)}><rect x="${x}" y="130" width="${w}" height="34" rx="7" fill="${t.sq[0]}"/>${c.text(x + w / 2, 153, tag, { size: 20, anchor: 'middle' })}</g>`);
+      x += w + 10;
+    });
+    return c;
+  };
+});
 cfg.links.slice(0, 4).forEach((l, i) => {
   CARDS[`link-${i + 1}`] = (th) => {
     const c = new Card(th, 300, 84, l.name), { t } = c, size = fit(l.name, 26, 190), w = 34 + 14 + l.name.length * size * CW, x = (300 - w) / 2;
@@ -369,8 +386,9 @@ cfg.links.slice(0, 4).forEach((l, i) => {
 await mkdir(out, { recursive: true });
 for (const f of await readdir(out)) if (f.endsWith('.svg')) await rm(new URL(f, out));
 const labels = {};
-// Só desenha os cards listados em config.json ("cards") e os botões de link.
-const active = Object.entries(CARDS).filter(([name]) => cfg.cards.includes(name) || name.startsWith('link-'));
+// Cards da página. Também existem: stats, languages, streak e footer.
+const SHOW = ['header', 'about', 'stack', 'projects'];
+const active = Object.entries(CARDS).filter(([name]) => SHOW.includes(name) || /^(link|project)-/.test(name));
 for (const [name, draw] of active) for (const th of ['light', 'dark']) {
   const card = draw(th);
   labels[name] = card.label;
@@ -382,26 +400,11 @@ const pic = (name, width, href) => {
   return href ? `<a href="${esc(href)}">${p}</a>` : p;
 };
 const block = (...items) => `<p align="center">\n${items.map((s) => `  ${s}`).join('\n')}\n</p>\n`;
-const card = (name, width = '100%') => (cfg.cards.includes(name) ? block(pic(name, width)) : '');
-const featured = cfg.featured.map((p) => [
-  `### ${p.name}`,
-  `*${p.kind}*${p.url ? ` · [${p.linkLabel ?? 'ver no ar'}](${p.url})` : ''}\n`,
-  `- **Problema:** ${p.problem}`,
-  `- **Solução:** ${p.solution}`,
-  p.engineering && `- **Engenharia:** ${p.engineering}`,
-  p.stack?.length && `\n${p.stack.map((s) => `\`${s}\``).join(' ')}`,
-].filter(Boolean).join('\n') + '\n');
-const others = `### Outros projetos\n\n| Projeto | O que resolve | Tecnologias |\n|---|---|---|\n` +
-  cfg.otherProjects.map((p) => `| ${p.url ? `[${p.name}](${p.url})` : `**${p.name}**`} | ${p.solves} | ${p.stack} |`).join('\n') + '\n';
-const oss = cfg.openSource ? `### ${cfg.openSource.title}\n\n${cfg.openSource.intro}\n\n| Necessidade | Da comunidade | Meu |\n|---|---|---|\n` +
-  cfg.openSource.rows.map((r) => `| **${r.need}** | ${r.base} | ${r.mine} |`).join('\n') + '\n' : '';
-const pair = ['stats', 'languages'].filter((n) => cfg.cards.includes(n)).map((n) => pic(n, '49%'));
+const proj = cfg.projects.map((p, i) => pic(`project-${i + 1}`, '49%', p.url));
 await writeFile(new URL('README.md', root), [
   '<!-- Gerado por profile/render.mjs. Edite só profile/config.json. -->\n',
-  card('header'), `${cfg.summary.join('\n\n')}\n`, card('about'),
-  card('projects'), ...featured, others, oss, card('stack'),
-  pair.length ? block(...pair) : '', card('streak'),
-  `### Contato\n\n${cfg.contact}\n`,
-  block(...cfg.links.slice(0, 4).map((l, i) => pic(`link-${i + 1}`, '23%', l.url))), card('footer'),
-].filter(Boolean).join('\n'));
+  ...SHOW.map((n) => block(pic(n, '100%'))),
+  ...Array.from({ length: Math.ceil(proj.length / 2) }, (_, i) => block(...proj.slice(i * 2, i * 2 + 2))),
+  block(...cfg.links.slice(0, 4).map((l, i) => pic(`link-${i + 1}`, '23%', l.url))),
+].join('\n'));
 console.log(`${active.length * 2} cards gravados${SAMPLE ? ' com dados de exemplo' : ''}.`);

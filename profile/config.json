@@ -3,144 +3,30 @@
   "headerName": "DURVAL",
   "fullName": "Durval Filho (Heihachi)",
   "role": "Engenheiro de Software Full Stack",
-  "tagline": "SaaS, CRMs e automações, do problema ao deploy",
-  "location": "Parnaíba, PI, Brasil",
+  "location": "Parnaíba, Brasil",
   "photo": "profile/avatar.png",
-  "summary": [
-    "Construo sistemas que substituem planilhas, retrabalho e controle manual: CRMs, plataformas SaaS e automações, com **TypeScript, React, Node.js, Python e PostgreSQL**.",
-    "Cuido do ciclo inteiro: entender o problema, modelar os dados, definir permissões, desenvolver, testar e publicar. Também administro empresas de óptica, educação e pagamentos, e boa parte do que construo nasce de gargalos que vejo na operação."
-  ],
-  "cards": [
-    "header",
-    "projects",
-    "stack"
-  ],
-  "featured": [
+  "about": [
     {
-      "name": "LabCRM",
-      "kind": "gestão para laboratório óptico e óticas",
-      "problem": "pedidos, estoque de lentes, financeiro e produção controlados em lugares separados.",
-      "solution": "um sistema único em que o estoque alimenta o serviço, que alimenta o pedido, com alerta de estoque baixo e dados isolados por empresa.",
-      "engineering": "testes E2E que verificam se um cliente enxerga dados de outro e auditoria automática das funções privilegiadas do banco a cada mudança.",
-      "stack": [
-        "TypeScript",
-        "React",
-        "Supabase",
-        "Playwright",
-        "Vitest"
-      ]
+      "message": "construindo CRMs e SaaS de ponta a ponta",
+      "date": "hoje"
     },
     {
-      "name": "Yulta",
-      "kind": "CRM para equipes, em desenvolvimento",
-      "problem": "conversa, agenda, tarefas e funil comercial espalhados em quatro ferramentas.",
-      "solution": "um só espaço de trabalho, com papéis, permissões e registro de auditoria de cada ação. Acesso, convites e contas já funcionam.",
-      "engineering": "API, web e worker separados em monorepo, filas para tarefas demoradas, tempo real por WebSocket, CI/CD e decisões de arquitetura documentadas.",
-      "stack": [
-        "NestJS",
-        "React",
-        "Prisma",
-        "Redis",
-        "Docker"
-      ]
+      "message": "tutorial aberto: perfil-em-quadrados",
+      "date": "dez 2026"
     },
     {
-      "name": "EcclesiaOS",
-      "kind": "SaaS de gestão de igrejas, em desenvolvimento",
-      "problem": "administrar várias igrejas de uma congregação sem misturar dados nem acessos.",
-      "solution": "hierarquia em três níveis (administração geral, congregação e igreja local), cada um com a própria visão.",
-      "engineering": "monorepo com design system próprio compartilhado e ambiente local completo, com banco e e-mails de teste.",
-      "stack": [
-        "Next.js",
-        "TypeScript",
-        "Supabase",
-        "Turborepo"
-      ]
+      "message": "automações com n8n e agentes de IA",
+      "date": "2026"
     },
     {
-      "name": "Cockpit de prospecção",
-      "kind": "operação comercial B2B do FIT LAB",
-      "problem": "acompanhar o contato com óticas de três estados sem perder o histórico.",
-      "solution": "painel com 152 óticas do PI, CE e MA, situação de cada contato, ação direta no WhatsApp e exportação para Excel."
+      "message": "bacharel em Engenharia de Software",
+      "date": "2025"
+    },
+    {
+      "message": "init: primeiro repositório no GitHub",
+      "date": "2021"
     }
   ],
-  "otherProjects": [
-    {
-      "name": "perfil-em-quadrados",
-      "url": "https://github.com/durvalfilho/perfil-em-quadrados",
-      "solves": "Código aberto: modelo e tutorial em português para montar um perfil como este.",
-      "stack": "Node.js, SVG, GitHub Actions"
-    },
-    {
-      "name": "Mentoria Presença Digital",
-      "url": "https://projeto-mentoria-two.vercel.app/",
-      "solves": "Site da mentoria, com diagnóstico gratuito da presença digital e inscrição online.",
-      "stack": "Astro, JavaScript"
-    },
-    {
-      "name": "Controle de folha e comissões",
-      "solves": "Reúne colaboradores, comissões de venda, pagamentos PJ e fechamento mensal por unidade.",
-      "stack": "React, TypeScript, Supabase"
-    },
-    {
-      "name": "VantagPay",
-      "solves": "Site com diagnóstico fiscal sobre split de pagamento e painel administrativo para a fintech.",
-      "stack": "React, TypeScript, Supabase"
-    },
-    {
-      "name": "Automação de atendimento",
-      "solves": "Conecta CRM, webhooks e agentes de IA para agilizar atendimento e vendas.",
-      "stack": "n8n, APIs, IA"
-    },
-    {
-      "name": "Prevenção a fraude em boletos",
-      "solves": "Projeto de solução que valida a linha digitável e confirma a autenticidade por QR Code.",
-      "stack": "n8n, APIs, CRM"
-    },
-    {
-      "name": "Plataforma de e-mail em massa",
-      "solves": "Arquitetura projetada para mais de 100 mil envios por semana, com filas e domínios separados (DDD).",
-      "stack": "FastAPI, Celery, Redis, Amazon SES"
-    },
-    {
-      "name": "Plataforma de perícia digital",
-      "solves": "Site institucional com modo de apresentação para audiências e glossário técnico pesquisável.",
-      "stack": "React, TanStack, TypeScript"
-    },
-    {
-      "name": "Portfólio e blog",
-      "url": "https://durvaldevelop.vercel.app/",
-      "solves": "Reúne notícias de tecnologia por RSS e publica resumos com crédito à fonte.",
-      "stack": "React, TypeScript, Vite"
-    },
-    {
-      "name": "Artools",
-      "url": "https://projeto-caneta-gamma.vercel.app/",
-      "solves": "Estudo de página de produto com catálogo e animação guiada pela rolagem.",
-      "stack": "Astro, JavaScript"
-    }
-  ],
-  "openSource": {
-    "title": "git blame: o que é da comunidade, o que é meu",
-    "intro": "Uso open source onde ele já resolve bem e concentro meu tempo na regra de negócio.",
-    "rows": [
-      {
-        "need": "Interface",
-        "base": "shadcn/ui, Tailwind CSS",
-        "mine": "Design system próprio, com cores, componentes e telas desenhadas para cada fluxo."
-      },
-      {
-        "need": "Dados de várias empresas",
-        "base": "PostgreSQL, Supabase",
-        "mine": "Modelo de dados, regras de acesso e os testes que tentam furar o isolamento."
-      },
-      {
-        "need": "Filas e tempo real",
-        "base": "BullMQ, Redis, Socket.IO",
-        "mine": "Divisão entre API e worker e a decisão do que roda na hora e do que vai para a fila."
-      }
-    ]
-  },
   "stack": [
     {
       "name": "TypeScript",
@@ -207,7 +93,44 @@
       "icon": "vercel"
     }
   ],
-  "contact": "Aberto a vagas e projetos de engenharia de software. Os repositórios dos sistemas são privados; apresento o código e as decisões técnicas em uma chamada.",
+  "projects": [
+    {
+      "name": "Yulta",
+      "description": "CRM que une chat, agenda e vendas.",
+      "language": "TypeScript",
+      "tags": [
+        "NestJS",
+        "em construção"
+      ]
+    },
+    {
+      "name": "EcclesiaOS",
+      "description": "SaaS para gestão de igrejas.",
+      "language": "TypeScript",
+      "tags": [
+        "Next.js",
+        "em construção"
+      ]
+    },
+    {
+      "name": "LabCRM",
+      "description": "Pedidos, estoque e financeiro para óticas.",
+      "language": "TypeScript",
+      "tags": [
+        "React",
+        "Supabase"
+      ]
+    },
+    {
+      "name": "Mentoria",
+      "url": "https://projeto-mentoria-two.vercel.app/",
+      "description": "Site com diagnóstico digital gratuito.",
+      "language": "Astro",
+      "tags": [
+        "no ar"
+      ]
+    }
+  ],
   "links": [
     {
       "name": "LinkedIn",
@@ -223,24 +146,6 @@
       "name": "Instagram",
       "icon": "instagram",
       "url": "https://www.instagram.com/durvaldmf/"
-    }
-  ],
-  "about": [
-    {
-      "message": "transformando código em faturamento",
-      "date": "hoje"
-    },
-    {
-      "message": "aluno ativo em Alura + Asimov Academy",
-      "date": "2026"
-    },
-    {
-      "message": "publica projeto-caneta no GitHub",
-      "date": "set 2026"
-    },
-    {
-      "message": "primeiro repositório no GitHub",
-      "date": "set 2021"
     }
   ]
 }
