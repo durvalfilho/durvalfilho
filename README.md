@@ -13,7 +13,7 @@ Cuido do ciclo inteiro: entender o problema, modelar os dados, definir permissõ
 </p>
 
 ### LabCRM
-*gestão para laboratório óptico e óticas* · [no ar, acesso por convite](https://labcrm-kappa.vercel.app/)
+*gestão para laboratório óptico e óticas*
 
 - **Problema:** pedidos, estoque de lentes, financeiro e produção controlados em lugares separados.
 - **Solução:** um sistema único em que o estoque alimenta o serviço, que alimenta o pedido, com alerta de estoque baixo e dados isolados por empresa.
@@ -49,11 +49,12 @@ Cuido do ciclo inteiro: entender o problema, modelar os dados, definir permissõ
 
 | Projeto | O que resolve | Tecnologias |
 |---|---|---|
+| [perfil-em-quadrados](https://github.com/durvalfilho/perfil-em-quadrados) | Código aberto: modelo e tutorial em português para montar um perfil como este. | Node.js, SVG, GitHub Actions |
+| [Mentoria Presença Digital](https://projeto-mentoria-two.vercel.app/) | Site da mentoria, com diagnóstico gratuito da presença digital e inscrição online. | Astro, JavaScript |
 | **Controle de folha e comissões** | Reúne colaboradores, comissões de venda, pagamentos PJ e fechamento mensal por unidade. | React, TypeScript, Supabase |
 | **VantagPay** | Site com diagnóstico fiscal sobre split de pagamento e painel administrativo para a fintech. | React, TypeScript, Supabase |
 | **Plataforma de e-mail em massa** | Arquitetura projetada para mais de 100 mil envios por semana, com filas e domínios separados (DDD). | FastAPI, Celery, Redis, Amazon SES |
 | **Plataforma de perícia digital** | Site institucional com modo de apresentação para audiências e glossário técnico pesquisável. | React, TanStack, TypeScript |
-| [Diagnóstico de presença digital](https://projeto-mentoria-two.vercel.app/) | Avalia a presença digital do visitante e recebe inscrições para a mentoria. | Astro, JavaScript |
 | [Portfólio e blog](https://durvaldevelop.vercel.app/) | Reúne notícias de tecnologia por RSS e publica resumos com crédito à fonte. | React, TypeScript, Vite |
 | [Artools](https://projeto-caneta-gamma.vercel.app/) | Estudo de página de produto com catálogo e animação guiada pela rolagem. | Astro, JavaScript |
 

@@ -19,8 +19,6 @@
     {
       "name": "LabCRM",
       "kind": "gestão para laboratório óptico e óticas",
-      "url": "https://labcrm-kappa.vercel.app/",
-      "linkLabel": "no ar, acesso por convite",
       "problem": "pedidos, estoque de lentes, financeiro e produção controlados em lugares separados.",
       "solution": "um sistema único em que o estoque alimenta o serviço, que alimenta o pedido, com alerta de estoque baixo e dados isolados por empresa.",
       "engineering": "testes E2E que verificam se um cliente enxerga dados de outro e auditoria automática das funções privilegiadas do banco a cada mudança.",
@@ -68,6 +66,18 @@
   ],
   "otherProjects": [
     {
+      "name": "perfil-em-quadrados",
+      "url": "https://github.com/durvalfilho/perfil-em-quadrados",
+      "solves": "Código aberto: modelo e tutorial em português para montar um perfil como este.",
+      "stack": "Node.js, SVG, GitHub Actions"
+    },
+    {
+      "name": "Mentoria Presença Digital",
+      "url": "https://projeto-mentoria-two.vercel.app/",
+      "solves": "Site da mentoria, com diagnóstico gratuito da presença digital e inscrição online.",
+      "stack": "Astro, JavaScript"
+    },
+    {
       "name": "Controle de folha e comissões",
       "solves": "Reúne colaboradores, comissões de venda, pagamentos PJ e fechamento mensal por unidade.",
       "stack": "React, TypeScript, Supabase"
@@ -86,12 +96,6 @@
       "name": "Plataforma de perícia digital",
       "solves": "Site institucional com modo de apresentação para audiências e glossário técnico pesquisável.",
       "stack": "React, TanStack, TypeScript"
-    },
-    {
-      "name": "Diagnóstico de presença digital",
-      "url": "https://projeto-mentoria-two.vercel.app/",
-      "solves": "Avalia a presença digital do visitante e recebe inscrições para a mentoria.",
-      "stack": "Astro, JavaScript"
     },
     {
       "name": "Portfólio e blog",
