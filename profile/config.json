@@ -168,6 +168,6 @@
       "name": "Instagram",
       "icon": "instagram",
       "url": "https://www.instagram.com/durvaldmf/"
-    }
+    }, { "name": "LeetCode", "icon": "code", "url": "https://leetcode.com/u/durvalfilho/" }
   ]
 }
