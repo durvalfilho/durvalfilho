@@ -17,18 +17,22 @@
 </p>
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-1-dark.svg"><img src="profile/cards/project-1-light.svg" width="49%" alt="Yulta: CRM que une chat, agenda e vendas."></picture>
-  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-2-dark.svg"><img src="profile/cards/project-2-light.svg" width="49%" alt="EcclesiaOS: SaaS para gestão de igrejas."></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-1-dark.svg"><img src="profile/cards/project-1-light.svg" width="100%" alt="Gestor de Meta Ads: Sobe, analisa e avalia campanhas e anúncios de várias contas."></picture>
 </p>
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-3-dark.svg"><img src="profile/cards/project-3-light.svg" width="49%" alt="LabCRM: Pedidos, estoque e financeiro para óticas."></picture>
-  <a href="https://projeto-mentoria-two.vercel.app/"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-4-dark.svg"><img src="profile/cards/project-4-light.svg" width="49%" alt="Mentoria: Site com diagnóstico digital gratuito."></picture></a>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-2-dark.svg"><img src="profile/cards/project-2-light.svg" width="49%" alt="Yulta: CRM que une chat, agenda e vendas."></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-3-dark.svg"><img src="profile/cards/project-3-light.svg" width="49%" alt="EcclesiaOS: SaaS para gestão de igrejas."></picture>
 </p>
 
 <p align="center">
-  <a href="https://durvalfilho.github.io/robo-de-noticias/"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-5-dark.svg"><img src="profile/cards/project-5-light.svg" width="49%" alt="Robô de notícias: Programação em português, de hora em hora."></picture></a>
-  <a href="https://github.com/durvalfilho/perfil-em-quadrados"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-6-dark.svg"><img src="profile/cards/project-6-light.svg" width="49%" alt="Perfil em quadrados: Modelo e tutorial deste perfil."></picture></a>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-4-dark.svg"><img src="profile/cards/project-4-light.svg" width="49%" alt="LabCRM: Pedidos, estoque e financeiro para óticas."></picture>
+  <a href="https://projeto-mentoria-two.vercel.app/"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-5-dark.svg"><img src="profile/cards/project-5-light.svg" width="49%" alt="Mentoria: Site com diagnóstico digital gratuito."></picture></a>
+</p>
+
+<p align="center">
+  <a href="https://durvalfilho.github.io/robo-de-noticias/"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-6-dark.svg"><img src="profile/cards/project-6-light.svg" width="49%" alt="Robô de notícias: Programação em português, de hora em hora."></picture></a>
+  <a href="https://github.com/durvalfilho/perfil-em-quadrados"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-7-dark.svg"><img src="profile/cards/project-7-light.svg" width="49%" alt="Perfil em quadrados: Modelo e tutorial deste perfil."></picture></a>
 </p>
 
 <p align="center">

@@ -91,6 +91,13 @@
   ],
   "projects": [
     {
+      "name": "Gestor de Meta Ads",
+      "description": "Sobe, analisa e avalia campanhas e anúncios de várias contas.",
+      "language": "API da Meta",
+      "tags": ["MCP", "dashboards", "uso próprio"],
+      "wide": true
+    },
+    {
       "name": "Yulta",
       "description": "CRM que une chat, agenda e vendas.",
       "language": "TypeScript",

@@ -361,15 +361,20 @@ const CARDS = {
 
 cfg.projects.forEach((p, i) => {
   CARDS[`project-${i + 1}`] = (th) => {
-    const c = new Card(th, 630, 190, `${p.name}: ${p.description}`), { t } = c, d = i * 0.2;
+    const c = new Card(th, p.wide ? 1280 : 630, 190, `${p.name}: ${p.description}`), { t } = c, d = i * 0.2;
     c.add(c.sq(30, 34, 18, t.accent, `class="p" ${dl(0.2 + d)}`), c.text(62, 52, p.name, { size: 28, bold: true }));
-    c.add(`<g class="f" ${dl(0.4 + d)}>${c.text(30, 98, p.description, { size: fit(p.description, 22, 570), fill: t.sub })}</g>`);
+    c.add(`<g class="f" ${dl(0.4 + d)}>${c.text(30, 98, p.description, { size: fit(p.description, 22, p.wide ? 1000 : 570), fill: t.sub })}</g>`);
     let x = 30;
     c.add(c.sq(x, 139, 15, t.sq[3], `class="p" ${dl(0.6 + d)}`), c.text(x + 25, 153, p.language, { size: 20 })); x += 25 + p.language.length * 12 + 22;
     p.tags.forEach((tag, k) => {
       const w = tag.length * 12 + 24;
       c.add(`<g class="x" ${dl(0.7 + d + k * 0.15)}><rect x="${x}" y="130" width="${w}" height="34" rx="7" fill="${t.sq[0]}"/>${c.text(x + w / 2, 153, tag, { size: 20, anchor: 'middle' })}</g>`);
       x += w + 10;
+    });
+    // Projeto em destaque: barras em quadrados, só decorativas.
+    if (p.wide) [2, 3, 2, 4, 3, 5].forEach((h, k) => {
+      for (let j = 0; j < 5; j++) c.add(c.sq(1094 + k * 26, 136 - j * 26, 20, t.sq[0]));
+      for (let j = 0; j < h; j++) c.add(c.sq(1094 + k * 26, 136 - j * 26, 20, t.sq[Math.min(4, j + 1)], `class="p" ${dl(0.4 + k * 0.12 + j * 0.08)}`));
     });
     return c;
   };
@@ -400,11 +405,17 @@ const pic = (name, width, href) => {
   return href ? `<a href="${esc(href)}">${p}</a>` : p;
 };
 const block = (...items) => `<p align="center">\n${items.map((s) => `  ${s}`).join('\n')}\n</p>\n`;
-const proj = cfg.projects.map((p, i) => pic(`project-${i + 1}`, '49%', p.url));
+const proj = cfg.projects.map((p, i) => [p.wide, pic(`project-${i + 1}`, p.wide ? '100%' : '49%', p.url)]);
+const rows = [];
+for (const [wide, html] of proj) {
+  const last = rows.at(-1);
+  if (!wide && last && !last.wide && last.items.length < 2) last.items.push(html);
+  else rows.push({ wide, items: [html] });
+}
 await writeFile(new URL('README.md', root), [
   '<!-- Gerado por profile/render.mjs. Edite só profile/config.json. -->\n',
   ...SHOW.map((n) => block(pic(n, '100%'))),
-  ...Array.from({ length: Math.ceil(proj.length / 2) }, (_, i) => block(...proj.slice(i * 2, i * 2 + 2))),
+  ...rows.map((r) => block(...r.items)),
   block(...cfg.links.slice(0, 4).map((l, i) => pic(`link-${i + 1}`, '23%', l.url))),
 ].join('\n'));
 console.log(`${active.length * 2} cards gravados${SAMPLE ? ' com dados de exemplo' : ''}.`);
