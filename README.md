@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stack-dark.svg"><img src="profile/cards/stack-light.svg" width="100%" alt="Stack: TypeScript, React, Next.js, Astro, Tailwind, Node.js, NestJS, Python, PostgreSQL, Supabase, Prisma, Redis, Docker, Vitest, Git, Vercel"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stack-dark.svg"><img src="profile/cards/stack-light.svg" width="100%" alt="Stack: TypeScript, React, Next.js, Astro, Tailwind, Node.js, NestJS, Python, PostgreSQL, MySQL, Supabase, Prisma, Redis, Docker, n8n, Vercel"></picture>
 </p>
 
 <p align="center">

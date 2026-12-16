@@ -61,6 +61,10 @@
       "icon": "postgresql"
     },
     {
+      "name": "MySQL",
+      "icon": "mysql"
+    },
+    {
       "name": "Supabase",
       "icon": "supabase"
     },
@@ -77,12 +81,8 @@
       "icon": "docker"
     },
     {
-      "name": "Vitest",
-      "icon": "vitest"
-    },
-    {
-      "name": "Git",
-      "icon": "git"
+      "name": "n8n",
+      "icon": "n8n"
     },
     {
       "name": "Vercel",
@@ -94,7 +94,11 @@
       "name": "Gestor de Meta Ads",
       "description": "Sobe, analisa e avalia campanhas e anúncios de várias contas.",
       "language": "API da Meta",
-      "tags": ["MCP", "dashboards", "uso próprio"],
+      "tags": [
+        "MCP",
+        "dashboards",
+        "uso próprio"
+      ],
       "wide": true
     },
     {
@@ -168,6 +172,11 @@
       "name": "Instagram",
       "icon": "instagram",
       "url": "https://www.instagram.com/durvaldmf/"
-    }, { "name": "LeetCode", "icon": "code", "url": "https://leetcode.com/u/durvalfilho/" }
+    },
+    {
+      "name": "LeetCode",
+      "icon": "code",
+      "url": "https://leetcode.com/u/durvalfilho/"
+    }
   ]
 }
