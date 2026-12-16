@@ -88,6 +88,16 @@
       "stack": "React, TypeScript, Supabase"
     },
     {
+      "name": "Automação de atendimento",
+      "solves": "Conecta CRM, webhooks e agentes de IA para agilizar atendimento e vendas.",
+      "stack": "n8n, APIs, IA"
+    },
+    {
+      "name": "Prevenção a fraude em boletos",
+      "solves": "Projeto de solução que valida a linha digitável e confirma a autenticidade por QR Code.",
+      "stack": "n8n, APIs, CRM"
+    },
+    {
       "name": "Plataforma de e-mail em massa",
       "solves": "Arquitetura projetada para mais de 100 mil envios por semana, com filas e domínios separados (DDD).",
       "stack": "FastAPI, Celery, Redis, Amazon SES"

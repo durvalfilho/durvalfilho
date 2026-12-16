@@ -53,6 +53,8 @@ Cuido do ciclo inteiro: entender o problema, modelar os dados, definir permissõ
 | [Mentoria Presença Digital](https://projeto-mentoria-two.vercel.app/) | Site da mentoria, com diagnóstico gratuito da presença digital e inscrição online. | Astro, JavaScript |
 | **Controle de folha e comissões** | Reúne colaboradores, comissões de venda, pagamentos PJ e fechamento mensal por unidade. | React, TypeScript, Supabase |
 | **VantagPay** | Site com diagnóstico fiscal sobre split de pagamento e painel administrativo para a fintech. | React, TypeScript, Supabase |
+| **Automação de atendimento** | Conecta CRM, webhooks e agentes de IA para agilizar atendimento e vendas. | n8n, APIs, IA |
+| **Prevenção a fraude em boletos** | Projeto de solução que valida a linha digitável e confirma a autenticidade por QR Code. | n8n, APIs, CRM |
 | **Plataforma de e-mail em massa** | Arquitetura projetada para mais de 100 mil envios por semana, com filas e domínios separados (DDD). | FastAPI, Celery, Redis, Amazon SES |
 | **Plataforma de perícia digital** | Site institucional com modo de apresentação para audiências e glossário técnico pesquisável. | React, TanStack, TypeScript |
 | [Portfólio e blog](https://durvaldevelop.vercel.app/) | Reúne notícias de tecnologia por RSS e publica resumos com crédito à fonte. | React, TypeScript, Vite |
