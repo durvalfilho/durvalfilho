@@ -8,7 +8,7 @@ import { loadFont } from './font.mjs';
 
 const here = new URL('./', import.meta.url), root = new URL('../', here), out = new URL('cards/', here);
 const json = async (p) => JSON.parse(await readFile(new URL(p, here), 'utf8'));
-const cfg = await json('config.json'), icons = await json('assets/icons.json');
+const cfg = await json('config.json'), icons = await json('assets/icons.json'), brand = await json('assets/icon-colors.json');
 const fonts = { 400: loadFont(new URL('assets/JetBrainsMono-Regular.ttf', here)), 700: loadFont(new URL('assets/JetBrainsMono-Bold.ttf', here)) };
 
 const THEMES = {
@@ -89,6 +89,15 @@ class Card {
       `<rect x="1" y="1" width="${this.w - 2}" height="${this.h - 2}" rx="16" fill="${this.t.card}" stroke="${this.t.border}" stroke-width="2"/>` +
       this.body.join('') + '</svg>\n';
   }
+}
+const lumin = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255)
+  .map((v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)).reduce((a, v, i) => a + v * [0.2126, 0.7152, 0.0722][i], 0);
+// Cor oficial da marca; se ela some no fundo do tile, usa a cor do texto do tema.
+function brandColor(item, t) {
+  const hex = item.color ?? brand[item.icon];
+  if (!hex) return t.accent;
+  const [a, b] = [lumin(hex), lumin(t.sq[0])].sort((x, y) => y - x);
+  return (a + 0.05) / (b + 0.05) < 1.4 ? t.text : hex;
 }
 const dl = (s) => `style="animation-delay:${r2(s)}s"`;
 
@@ -244,7 +253,7 @@ const CARDS = {
     c.add(c.text(36, 52, '$', { size: 24, fill: t.accent, bold: true }), c.text(64, 52, 'ls ./stack', { size: 24, bold: true }));
     list.forEach((s, i) => {
       const x = 30 + (i % 8) * (S + G), y = 80 + Math.floor(i / 8) * (S + G);
-      c.add(`<g class="x" ${dl(0.2 + i * 0.12)}><rect x="${x}" y="${y}" width="${S}" height="${S}" rx="14" fill="${t.sq[0]}"/>${c.icon(s.icon, x + S / 2 - 29, y + 24, 58, t.accent)}` +
+      c.add(`<g class="x" ${dl(0.2 + i * 0.12)}><rect x="${x}" y="${y}" width="${S}" height="${S}" rx="14" fill="${t.sq[0]}"/>${c.icon(s.icon, x + S / 2 - 29, y + 24, 58, brandColor(s, t))}` +
         c.text(x + S / 2, y + 118, s.name, { size: fit(s.name, 21, S - 12), anchor: 'middle' }) + '</g>');
     });
     return c;
