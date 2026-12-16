@@ -1,47 +1,82 @@
 <!-- Gerado por profile/render.mjs. Edite só profile/config.json. -->
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/header-dark.svg"><img src="profile/cards/header-light.svg" width="100%" alt="Durval Filho (Heihachi), Engenheiro de Software, Parnaíba, PI, Brasil"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/header-dark.svg"><img src="profile/cards/header-light.svg" width="100%" alt="Durval Filho (Heihachi), Engenheiro de Software Full Stack, Parnaíba, PI, Brasil"></picture>
 </p>
 
-<p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/about-dark.svg"><img src="profile/cards/about-light.svg" width="100%" alt="Sobre: transformando código em faturamento (hoje); aluno ativo em Alura + Asimov Academy (2026); publica projeto-caneta no GitHub (set 2026); primeiro repositório no GitHub (set 2021)"></picture>
-</p>
+Construo sistemas que substituem planilhas, retrabalho e controle manual: CRMs, plataformas SaaS e automações, com **TypeScript, React, Node.js, Python e PostgreSQL**.
 
-<p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stack-dark.svg"><img src="profile/cards/stack-light.svg" width="100%" alt="Stack: Python, TypeScript, JavaScript, React, Next.js, Tailwind, Node.js, Supabase, PostgreSQL, PHP, Laravel, Git, GitHub, Vercel, Figma, VS Code"></picture>
-</p>
-
-<p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><img src="profile/cards/stats-light.svg" width="49%" alt="Estatísticas: 38 commits, 0 PRs, 0 issues, 0 estrelas, 2 repos"></picture>
-  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg"><img src="profile/cards/languages-light.svg" width="49%" alt="Linguagens: HTML 64%, CSS 17%, Astro 11%, JavaScript 4%, Python 3%, TypeScript 1%"></picture>
-</p>
-
-<p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><img src="profile/cards/streak-light.svg" width="100%" alt="39 contribuições no último ano, sequência atual de 1 dia, maior sequência de 3 dias"></picture>
-</p>
+Cuido do ciclo inteiro: entender o problema, modelar os dados, definir permissões, desenvolver, testar e publicar. Também administro empresas de óptica, educação e pagamentos, e boa parte do que construo nasce de gargalos que vejo na operação.
 
 <p align="center">
   <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/projects-dark.svg"><img src="profile/cards/projects-light.svg" width="100%" alt="Projetos"></picture>
 </p>
 
-<p align="center">
-  <a href="https://durvaldevelop.vercel.app/"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-1-dark.svg"><img src="profile/cards/project-1-light.svg" width="49%" alt="Projeto vantagpay: Fintech de split de pagamentos + IA."></picture></a>
-  <a href="https://durvaldevelop.vercel.app/"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-2-dark.svg"><img src="profile/cards/project-2-light.svg" width="49%" alt="Projeto fit-lab-b2b: Plataforma B2B para óticas do Nordeste."></picture></a>
-</p>
+### LabCRM
+*gestão para laboratório óptico e óticas* · [no ar, acesso por convite](https://labcrm-kappa.vercel.app/)
+
+- **Problema:** pedidos, estoque de lentes, financeiro e produção controlados em lugares separados.
+- **Solução:** um sistema único em que o estoque alimenta o serviço, que alimenta o pedido, com alerta de estoque baixo e dados isolados por empresa.
+- **Engenharia:** testes E2E que verificam se um cliente enxerga dados de outro e auditoria automática das funções privilegiadas do banco a cada mudança.
+
+`TypeScript` `React` `Supabase` `Playwright` `Vitest`
+
+### Yulta
+*CRM para equipes, em desenvolvimento*
+
+- **Problema:** conversa, agenda, tarefas e funil comercial espalhados em quatro ferramentas.
+- **Solução:** um só espaço de trabalho, com papéis, permissões e registro de auditoria de cada ação. Acesso, convites e contas já funcionam.
+- **Engenharia:** API, web e worker separados em monorepo, filas para tarefas demoradas, tempo real por WebSocket, CI/CD e decisões de arquitetura documentadas.
+
+`NestJS` `React` `Prisma` `Redis` `Docker`
+
+### EcclesiaOS
+*SaaS de gestão de igrejas, em desenvolvimento*
+
+- **Problema:** administrar várias igrejas de uma congregação sem misturar dados nem acessos.
+- **Solução:** hierarquia em três níveis (administração geral, congregação e igreja local), cada um com a própria visão.
+- **Engenharia:** monorepo com design system próprio compartilhado e ambiente local completo, com banco e e-mails de teste.
+
+`Next.js` `TypeScript` `Supabase` `Turborepo`
+
+### Cockpit de prospecção
+*operação comercial B2B do FIT LAB*
+
+- **Problema:** acompanhar o contato com óticas de três estados sem perder o histórico.
+- **Solução:** painel com 152 óticas do PI, CE e MA, situação de cada contato, ação direta no WhatsApp e exportação para Excel.
+
+### Outros projetos
+
+| Projeto | O que resolve | Tecnologias |
+|---|---|---|
+| **Controle de folha e comissões** | Reúne colaboradores, comissões de venda, pagamentos PJ e fechamento mensal por unidade. | React, TypeScript, Supabase |
+| **VantagPay** | Site com diagnóstico fiscal sobre split de pagamento e painel administrativo para a fintech. | React, TypeScript, Supabase |
+| **Plataforma de e-mail em massa** | Arquitetura projetada para mais de 100 mil envios por semana, com filas e domínios separados (DDD). | FastAPI, Celery, Redis, Amazon SES |
+| **Plataforma de perícia digital** | Site institucional com modo de apresentação para audiências e glossário técnico pesquisável. | React, TanStack, TypeScript |
+| [Diagnóstico de presença digital](https://projeto-mentoria-two.vercel.app/) | Avalia a presença digital do visitante e recebe inscrições para a mentoria. | Astro, JavaScript |
+| [Portfólio e blog](https://durvaldevelop.vercel.app/) | Reúne notícias de tecnologia por RSS e publica resumos com crédito à fonte. | React, TypeScript, Vite |
+| [Artools](https://projeto-caneta-gamma.vercel.app/) | Estudo de página de produto com catálogo e animação guiada pela rolagem. | Astro, JavaScript |
+
+### git blame: o que é da comunidade, o que é meu
+
+Uso open source onde ele já resolve bem e concentro meu tempo na regra de negócio.
+
+| Necessidade | Da comunidade | Meu |
+|---|---|---|
+| **Interface** | shadcn/ui, Tailwind CSS | Design system próprio, com cores, componentes e telas desenhadas para cada fluxo. |
+| **Dados de várias empresas** | PostgreSQL, Supabase | Modelo de dados, regras de acesso e os testes que tentam furar o isolamento. |
+| **Filas e tempo real** | BullMQ, Redis, Socket.IO | Divisão entre API e worker e a decisão do que roda na hora e do que vai para a fila. |
 
 <p align="center">
-  <a href="https://durvaldevelop.vercel.app/"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-3-dark.svg"><img src="profile/cards/project-3-light.svg" width="49%" alt="Projeto portal-academico: Sistema escolar para administração, professores e pais."></picture></a>
-  <a href="https://durvaldevelop.vercel.app/"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-4-dark.svg"><img src="profile/cards/project-4-light.svg" width="49%" alt="Projeto automacoes-py: Bots em Python para marketing + ADS."></picture></a>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stack-dark.svg"><img src="profile/cards/stack-light.svg" width="100%" alt="Stack: TypeScript, React, Next.js, Astro, Tailwind, Node.js, NestJS, Python, PostgreSQL, Supabase, Prisma, Redis, Docker, Vitest, Git, Vercel"></picture>
 </p>
 
-<p align="center">
-  <a href="https://www.instagram.com/durvaldmf/"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-1-dark.svg"><img src="profile/cards/link-1-light.svg" width="23%" alt="Instagram"></picture></a>
-  <a href="https://github.com/durvalfilho"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-2-dark.svg"><img src="profile/cards/link-2-light.svg" width="23%" alt="GitHub"></picture></a>
-  <a href="https://www.linkedin.com/in/durvaldmf/"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-3-dark.svg"><img src="profile/cards/link-3-light.svg" width="23%" alt="LinkedIn"></picture></a>
-  <a href="https://durvaldevelop.vercel.app/"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-4-dark.svg"><img src="profile/cards/link-4-light.svg" width="23%" alt="Portfólio"></picture></a>
-</p>
+### Contato
+
+Aberto a vagas e projetos de engenharia de software. Os repositórios dos sistemas são privados; apresento o código e as decisões técnicas em uma chamada.
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/footer-dark.svg"><img src="profile/cards/footer-light.svg" width="100%" alt="git push origin main: Everything up-to-date"></picture>
+  <a href="https://www.linkedin.com/in/durvaldmf/"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-1-dark.svg"><img src="profile/cards/link-1-light.svg" width="23%" alt="LinkedIn"></picture></a>
+  <a href="https://durvaldevelop.vercel.app/"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-2-dark.svg"><img src="profile/cards/link-2-light.svg" width="23%" alt="Portfólio"></picture></a>
+  <a href="https://www.instagram.com/durvaldmf/"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-3-dark.svg"><img src="profile/cards/link-3-light.svg" width="23%" alt="Instagram"></picture></a>
 </p>

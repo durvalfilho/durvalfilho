@@ -2,68 +2,231 @@
   "username": "durvalfilho",
   "headerName": "DURVAL",
   "fullName": "Durval Filho (Heihachi)",
-  "role": "Engenheiro de Software",
-  "tagline": "sites, automações, sistemas, marketing e ADS",
+  "role": "Engenheiro de Software Full Stack",
+  "tagline": "SaaS, CRMs e automações, do problema ao deploy",
   "location": "Parnaíba, PI, Brasil",
   "photo": "profile/avatar.png",
-  "about": [
-    { "message": "transformando código em faturamento", "date": "hoje" },
-    { "message": "aluno ativo em Alura + Asimov Academy", "date": "2026" },
-    { "message": "publica projeto-caneta no GitHub", "date": "set 2026" },
-    { "message": "primeiro repositório no GitHub", "date": "set 2021" }
+  "summary": [
+    "Construo sistemas que substituem planilhas, retrabalho e controle manual: CRMs, plataformas SaaS e automações, com **TypeScript, React, Node.js, Python e PostgreSQL**.",
+    "Cuido do ciclo inteiro: entender o problema, modelar os dados, definir permissões, desenvolver, testar e publicar. Também administro empresas de óptica, educação e pagamentos, e boa parte do que construo nasce de gargalos que vejo na operação."
   ],
-  "stack": [
-    { "name": "Python", "icon": "python" },
-    { "name": "TypeScript", "icon": "typescript" },
-    { "name": "JavaScript", "icon": "javascript" },
-    { "name": "React", "icon": "react" },
-    { "name": "Next.js", "icon": "nextjs" },
-    { "name": "Tailwind", "icon": "tailwind" },
-    { "name": "Node.js", "icon": "nodejs" },
-    { "name": "Supabase", "icon": "supabase" },
-    { "name": "PostgreSQL", "icon": "postgresql" },
-    { "name": "PHP", "icon": "php" },
-    { "name": "Laravel", "icon": "laravel" },
-    { "name": "Git", "icon": "git" },
-    { "name": "GitHub", "icon": "github" },
-    { "name": "Vercel", "icon": "vercel" },
-    { "name": "Figma", "icon": "figma" },
-    { "name": "VS Code", "icon": "vscode" }
+  "cards": [
+    "header",
+    "projects",
+    "stack"
   ],
-  "projects": [
+  "featured": [
     {
-      "name": "vantagpay",
-      "url": "https://durvaldevelop.vercel.app/",
-      "description": "Fintech de split de pagamentos + IA.",
-      "language": "",
-      "tags": ["fintech", "split", "IA"]
+      "name": "LabCRM",
+      "kind": "gestão para laboratório óptico e óticas",
+      "url": "https://labcrm-kappa.vercel.app/",
+      "linkLabel": "no ar, acesso por convite",
+      "problem": "pedidos, estoque de lentes, financeiro e produção controlados em lugares separados.",
+      "solution": "um sistema único em que o estoque alimenta o serviço, que alimenta o pedido, com alerta de estoque baixo e dados isolados por empresa.",
+      "engineering": "testes E2E que verificam se um cliente enxerga dados de outro e auditoria automática das funções privilegiadas do banco a cada mudança.",
+      "stack": [
+        "TypeScript",
+        "React",
+        "Supabase",
+        "Playwright",
+        "Vitest"
+      ]
     },
     {
-      "name": "fit-lab-b2b",
-      "url": "https://durvaldevelop.vercel.app/",
-      "description": "Plataforma B2B para óticas do Nordeste.",
-      "language": "",
-      "tags": ["B2B", "óticas"]
+      "name": "Yulta",
+      "kind": "CRM para equipes, em desenvolvimento",
+      "problem": "conversa, agenda, tarefas e funil comercial espalhados em quatro ferramentas.",
+      "solution": "um só espaço de trabalho, com papéis, permissões e registro de auditoria de cada ação. Acesso, convites e contas já funcionam.",
+      "engineering": "API, web e worker separados em monorepo, filas para tarefas demoradas, tempo real por WebSocket, CI/CD e decisões de arquitetura documentadas.",
+      "stack": [
+        "NestJS",
+        "React",
+        "Prisma",
+        "Redis",
+        "Docker"
+      ]
     },
     {
-      "name": "portal-academico",
-      "url": "https://durvaldevelop.vercel.app/",
-      "description": "Sistema escolar para administração, professores e pais.",
-      "language": "",
-      "tags": ["educação", "portal"]
+      "name": "EcclesiaOS",
+      "kind": "SaaS de gestão de igrejas, em desenvolvimento",
+      "problem": "administrar várias igrejas de uma congregação sem misturar dados nem acessos.",
+      "solution": "hierarquia em três níveis (administração geral, congregação e igreja local), cada um com a própria visão.",
+      "engineering": "monorepo com design system próprio compartilhado e ambiente local completo, com banco e e-mails de teste.",
+      "stack": [
+        "Next.js",
+        "TypeScript",
+        "Supabase",
+        "Turborepo"
+      ]
     },
     {
-      "name": "automacoes-py",
-      "url": "https://durvaldevelop.vercel.app/",
-      "description": "Bots em Python para marketing + ADS.",
-      "language": "Python",
-      "tags": ["bots", "ADS"]
+      "name": "Cockpit de prospecção",
+      "kind": "operação comercial B2B do FIT LAB",
+      "problem": "acompanhar o contato com óticas de três estados sem perder o histórico.",
+      "solution": "painel com 152 óticas do PI, CE e MA, situação de cada contato, ação direta no WhatsApp e exportação para Excel."
     }
   ],
+  "otherProjects": [
+    {
+      "name": "Controle de folha e comissões",
+      "solves": "Reúne colaboradores, comissões de venda, pagamentos PJ e fechamento mensal por unidade.",
+      "stack": "React, TypeScript, Supabase"
+    },
+    {
+      "name": "VantagPay",
+      "solves": "Site com diagnóstico fiscal sobre split de pagamento e painel administrativo para a fintech.",
+      "stack": "React, TypeScript, Supabase"
+    },
+    {
+      "name": "Plataforma de e-mail em massa",
+      "solves": "Arquitetura projetada para mais de 100 mil envios por semana, com filas e domínios separados (DDD).",
+      "stack": "FastAPI, Celery, Redis, Amazon SES"
+    },
+    {
+      "name": "Plataforma de perícia digital",
+      "solves": "Site institucional com modo de apresentação para audiências e glossário técnico pesquisável.",
+      "stack": "React, TanStack, TypeScript"
+    },
+    {
+      "name": "Diagnóstico de presença digital",
+      "url": "https://projeto-mentoria-two.vercel.app/",
+      "solves": "Avalia a presença digital do visitante e recebe inscrições para a mentoria.",
+      "stack": "Astro, JavaScript"
+    },
+    {
+      "name": "Portfólio e blog",
+      "url": "https://durvaldevelop.vercel.app/",
+      "solves": "Reúne notícias de tecnologia por RSS e publica resumos com crédito à fonte.",
+      "stack": "React, TypeScript, Vite"
+    },
+    {
+      "name": "Artools",
+      "url": "https://projeto-caneta-gamma.vercel.app/",
+      "solves": "Estudo de página de produto com catálogo e animação guiada pela rolagem.",
+      "stack": "Astro, JavaScript"
+    }
+  ],
+  "openSource": {
+    "title": "git blame: o que é da comunidade, o que é meu",
+    "intro": "Uso open source onde ele já resolve bem e concentro meu tempo na regra de negócio.",
+    "rows": [
+      {
+        "need": "Interface",
+        "base": "shadcn/ui, Tailwind CSS",
+        "mine": "Design system próprio, com cores, componentes e telas desenhadas para cada fluxo."
+      },
+      {
+        "need": "Dados de várias empresas",
+        "base": "PostgreSQL, Supabase",
+        "mine": "Modelo de dados, regras de acesso e os testes que tentam furar o isolamento."
+      },
+      {
+        "need": "Filas e tempo real",
+        "base": "BullMQ, Redis, Socket.IO",
+        "mine": "Divisão entre API e worker e a decisão do que roda na hora e do que vai para a fila."
+      }
+    ]
+  },
+  "stack": [
+    {
+      "name": "TypeScript",
+      "icon": "typescript"
+    },
+    {
+      "name": "React",
+      "icon": "react"
+    },
+    {
+      "name": "Next.js",
+      "icon": "nextjs"
+    },
+    {
+      "name": "Astro",
+      "icon": "astro"
+    },
+    {
+      "name": "Tailwind",
+      "icon": "tailwind"
+    },
+    {
+      "name": "Node.js",
+      "icon": "nodejs"
+    },
+    {
+      "name": "NestJS",
+      "icon": "nestjs"
+    },
+    {
+      "name": "Python",
+      "icon": "python"
+    },
+    {
+      "name": "PostgreSQL",
+      "icon": "postgresql"
+    },
+    {
+      "name": "Supabase",
+      "icon": "supabase"
+    },
+    {
+      "name": "Prisma",
+      "icon": "prisma"
+    },
+    {
+      "name": "Redis",
+      "icon": "redis"
+    },
+    {
+      "name": "Docker",
+      "icon": "docker"
+    },
+    {
+      "name": "Vitest",
+      "icon": "vitest"
+    },
+    {
+      "name": "Git",
+      "icon": "git"
+    },
+    {
+      "name": "Vercel",
+      "icon": "vercel"
+    }
+  ],
+  "contact": "Aberto a vagas e projetos de engenharia de software. Os repositórios dos sistemas são privados; apresento o código e as decisões técnicas em uma chamada.",
   "links": [
-    { "name": "Instagram", "icon": "instagram", "url": "https://www.instagram.com/durvaldmf/" },
-    { "name": "GitHub", "icon": "github", "url": "https://github.com/durvalfilho" },
-    { "name": "LinkedIn", "icon": "linkedin", "url": "https://www.linkedin.com/in/durvaldmf/" },
-    { "name": "Portfólio", "icon": "globe", "url": "https://durvaldevelop.vercel.app/" }
+    {
+      "name": "LinkedIn",
+      "icon": "linkedin",
+      "url": "https://www.linkedin.com/in/durvaldmf/"
+    },
+    {
+      "name": "Portfólio",
+      "icon": "globe",
+      "url": "https://durvaldevelop.vercel.app/"
+    },
+    {
+      "name": "Instagram",
+      "icon": "instagram",
+      "url": "https://www.instagram.com/durvaldmf/"
+    }
+  ],
+  "about": [
+    {
+      "message": "transformando código em faturamento",
+      "date": "hoje"
+    },
+    {
+      "message": "aluno ativo em Alura + Asimov Academy",
+      "date": "2026"
+    },
+    {
+      "message": "publica projeto-caneta no GitHub",
+      "date": "set 2026"
+    },
+    {
+      "message": "primeiro repositório no GitHub",
+      "date": "set 2021"
+    }
   ]
 }

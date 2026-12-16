@@ -97,7 +97,7 @@ function brandColor(item, t) {
   const hex = item.color ?? brand[item.icon];
   if (!hex) return t.accent;
   const [a, b] = [lumin(hex), lumin(t.sq[0])].sort((x, y) => y - x);
-  return (a + 0.05) / (b + 0.05) < 1.4 ? t.text : hex;
+  return (a + 0.05) / (b + 0.05) < (lumin(t.card) < 0.2 ? 2.2 : 1.4) ? t.text : hex;
 }
 const dl = (s) => `style="animation-delay:${r2(s)}s"`;
 
@@ -357,32 +357,6 @@ const CARDS = {
   },
 };
 
-function wrap(s, max) {
-  const lines = [''];
-  for (const w of s.split(/\s+/)) {
-    const l = lines[lines.length - 1];
-    if (l && l.length + w.length + 1 > max) lines.push(w); else lines[lines.length - 1] = l ? `${l} ${w}` : w;
-  }
-  return lines;
-}
-cfg.projects.slice(0, 4).forEach((p, i) => {
-  CARDS[`project-${i + 1}`] = (th) => {
-    const c = new Card(th, 630, 220, `Projeto ${p.name}: ${p.description}`), { t } = c;
-    // Pasta feita de quadrados.
-    ['11000', '11111', '11111', '11111'].forEach((row, y) => [...row].forEach((b, x) => b === '1' && c.add(c.sq(30 + x * 9, 29 + y * 9, 7.5, y === 1 ? t.sq[2] : t.sq[3], `class="p" ${dl(0.2 + i * 0.2 + (x + y) * 0.06)}`))));
-    c.add(c.text(90, 56, p.name, { size: fit(p.name, 28, 500), bold: true }));
-    const g = wrap(p.description, 43).slice(0, 2).map((l, k) => c.text(30, 103 + k * 30, l, { size: 22, fill: t.sub })).join('');
-    c.add(`<g class="f" ${dl(0.5 + i * 0.2)}>${g}</g>`);
-    let x = 30;
-    if (p.language) { c.add(c.sq(x, 173, 16, t.accent, `class="p" ${dl(0.7 + i * 0.2)}`), c.text(x + 26, 188, p.language, { size: 20 })); x += 26 + p.language.length * 12 + 24; }
-    p.tags.slice(0, 3).forEach((tag, k) => {
-      const w = tag.length * 12 + 24;
-      c.add(`<g class="x" ${dl(0.8 + i * 0.2 + k * 0.15)}><rect x="${x}" y="164" width="${w}" height="34" rx="7" fill="${t.sq[0]}"/>${c.text(x + w / 2, 188, tag, { size: 20, anchor: 'middle' })}</g>`);
-      x += w + 10;
-    });
-    return c;
-  };
-});
 cfg.links.slice(0, 4).forEach((l, i) => {
   CARDS[`link-${i + 1}`] = (th) => {
     const c = new Card(th, 300, 84, l.name), { t } = c, size = fit(l.name, 26, 190), w = 34 + 14 + l.name.length * size * CW, x = (300 - w) / 2;
@@ -395,7 +369,9 @@ cfg.links.slice(0, 4).forEach((l, i) => {
 await mkdir(out, { recursive: true });
 for (const f of await readdir(out)) if (f.endsWith('.svg')) await rm(new URL(f, out));
 const labels = {};
-for (const [name, draw] of Object.entries(CARDS)) for (const th of ['light', 'dark']) {
+// Só desenha os cards listados em config.json ("cards") e os botões de link.
+const active = Object.entries(CARDS).filter(([name]) => cfg.cards.includes(name) || name.startsWith('link-'));
+for (const [name, draw] of active) for (const th of ['light', 'dark']) {
   const card = draw(th);
   labels[name] = card.label;
   await writeFile(new URL(`${name}-${th}.svg`, out), card.toString());
@@ -406,12 +382,26 @@ const pic = (name, width, href) => {
   return href ? `<a href="${esc(href)}">${p}</a>` : p;
 };
 const block = (...items) => `<p align="center">\n${items.map((s) => `  ${s}`).join('\n')}\n</p>\n`;
-const proj = cfg.projects.slice(0, 4).map((p, i) => pic(`project-${i + 1}`, '49%', p.url));
+const card = (name, width = '100%') => (cfg.cards.includes(name) ? block(pic(name, width)) : '');
+const featured = cfg.featured.map((p) => [
+  `### ${p.name}`,
+  `*${p.kind}*${p.url ? ` · [${p.linkLabel ?? 'ver no ar'}](${p.url})` : ''}\n`,
+  `- **Problema:** ${p.problem}`,
+  `- **Solução:** ${p.solution}`,
+  p.engineering && `- **Engenharia:** ${p.engineering}`,
+  p.stack?.length && `\n${p.stack.map((s) => `\`${s}\``).join(' ')}`,
+].filter(Boolean).join('\n') + '\n');
+const others = `### Outros projetos\n\n| Projeto | O que resolve | Tecnologias |\n|---|---|---|\n` +
+  cfg.otherProjects.map((p) => `| ${p.url ? `[${p.name}](${p.url})` : `**${p.name}**`} | ${p.solves} | ${p.stack} |`).join('\n') + '\n';
+const oss = cfg.openSource ? `### ${cfg.openSource.title}\n\n${cfg.openSource.intro}\n\n| Necessidade | Da comunidade | Meu |\n|---|---|---|\n` +
+  cfg.openSource.rows.map((r) => `| **${r.need}** | ${r.base} | ${r.mine} |`).join('\n') + '\n' : '';
+const pair = ['stats', 'languages'].filter((n) => cfg.cards.includes(n)).map((n) => pic(n, '49%'));
 await writeFile(new URL('README.md', root), [
   '<!-- Gerado por profile/render.mjs. Edite só profile/config.json. -->\n',
-  block(pic('header', '100%')), block(pic('about', '100%')), block(pic('stack', '100%')),
-  block(pic('stats', '49%'), pic('languages', '49%')), block(pic('streak', '100%')),
-  block(pic('projects', '100%')), ...[proj.slice(0, 2), proj.slice(2)].filter((r) => r.length).map((r) => block(...r)),
-  block(...cfg.links.slice(0, 4).map((l, i) => pic(`link-${i + 1}`, '23%', l.url))), block(pic('footer', '100%')),
-].join('\n'));
-console.log(`${Object.keys(CARDS).length * 2} cards gravados${SAMPLE ? ' com dados de exemplo' : ''}.`);
+  card('header'), `${cfg.summary.join('\n\n')}\n`, card('about'),
+  card('projects'), ...featured, others, oss, card('stack'),
+  pair.length ? block(...pair) : '', card('streak'),
+  `### Contato\n\n${cfg.contact}\n`,
+  block(...cfg.links.slice(0, 4).map((l, i) => pic(`link-${i + 1}`, '23%', l.url))), card('footer'),
+].filter(Boolean).join('\n'));
+console.log(`${active.length * 2} cards gravados${SAMPLE ? ' com dados de exemplo' : ''}.`);
