@@ -21,7 +21,7 @@ const THEMES = {
   dark: {
     card: '#140A0B', border: '#2E1A1C', text: '#FBF3EC', sub: '#A98F8B', accent: '#FF5A5E', sweep: '#FFFFFF',
     sq: ['#24100F', '#5A0D12', '#9A1218', '#E1141A', '#FF5A5E'],
-    face: ['#3F0B0F', '#5A0D12', '#9A1218', '#E1141A', '#F5383D', '#FF5A5E', '#FF9A98'],
+    face: ['#5A1014', '#74131A', '#9A1218', '#E1141A', '#F5383D', '#FF5A5E', '#FF9A98'],
     lang: ['#FF5A5E', '#B3141A', '#FFB0AC', '#A98F8B', '#6E1015', '#E1141A', '#FBF3EC'],
   },
 };
