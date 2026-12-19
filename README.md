@@ -5,7 +5,7 @@
 </p>
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/about-dark.svg"><img src="profile/cards/about-light.svg" width="100%" alt="Sobre: construindo CRMs e SaaS de ponta a ponta (hoje); no ar: robô de notícias de programação (dez 2026); bacharel em Engenharia de Software (2025); init: primeiro repositório no GitHub (2021)"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/about-dark.svg"><img src="profile/cards/about-light.svg" width="100%" alt="Sobre: estudando Salesforce: Apex, LWC e APIs (dez 2026); construindo CRMs e SaaS de ponta a ponta (hoje); no ar: robô de notícias de programação (dez 2026); bacharel em Engenharia de Software (2025); init: primeiro repositório no GitHub (2021)"></picture>
 </p>
 
 <p align="center">
