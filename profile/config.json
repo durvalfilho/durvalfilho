@@ -181,6 +181,11 @@
       "name": "LeetCode",
       "icon": "code",
       "url": "https://leetcode.com/u/durvalfilho/"
+    },
+    {
+      "name": "Trailhead",
+      "icon": "trailhead",
+      "url": "https://www.salesforce.com/trailblazer/durvalfilho"
     }
   ]
 }
