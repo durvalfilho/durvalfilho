@@ -126,6 +126,9 @@ function sampleData() {
 const dataFile = new URL('data/github.json', here);
 const SAMPLE = !existsSync(dataFile);
 const data = SAMPLE ? sampleData() : await json('data/github.json');
+const badges = existsSync(new URL('badges.json', here)) ? await json('badges.json') : {};
+const BADGE_SOURCES = [['leetcode', 'LeetCode'], ['trailhead', 'Salesforce Trailhead']];
+const hasBadges = BADGE_SOURCES.some(([k]) => badges[k]?.items?.length);
 
 function streaks(days) {
   let best = { n: 0 }, run = null;
@@ -265,6 +268,34 @@ const CARDS = {
     return c;
   },
 
+  badges(th) {
+    const S = 113, G = 10, PER = 10, ROWS = 2, src = BADGE_SOURCES.filter(([k]) => badges[k]?.items?.length);
+    const total = src.reduce((a, [k]) => a + badges[k].total, 0);
+    const height = src.reduce((h, [k]) => h + 34 + Math.min(ROWS, Math.ceil(Math.min(badges[k].items.length, PER * ROWS) / PER)) * (S + G) + 10, 80) + 8;
+    const c = new Card(th, 1280, height, `Emblemas: ${src.map(([k, name]) => `${name} ${badges[k].total}`).join(', ')}`), { t } = c;
+    c.title('emblemas', `ls ~/emblemas | wc -l ${total}`);
+    let y = 80, n = 0;
+    for (const [k, name] of src) {
+      const s = badges[k], extra = s.total - Math.min(s.items.length, PER * ROWS) + (s.items.length > PER * ROWS ? 1 : 0);
+      const info = `${s.total} ${s.total === 1 ? 'emblema' : 'emblemas'}${s.rank ? ` · ${s.rank}` : ''}`;
+      c.add(c.sq(30, y + 6, 12, t.accent), c.text(52, y + 18, name, { size: 21, bold: true }), c.text(52 + name.length * 12.6 + 16, y + 18, info, { size: 18, fill: t.sub }));
+      y += 34;
+      const shown = s.items.slice(0, extra > 0 ? PER * ROWS - 1 : PER * ROWS);
+      shown.forEach((b, i) => {
+        const x = 30 + (i % PER) * (S + G), yy = y + Math.floor(i / PER) * (S + G);
+        c.add(`<g class="p" ${dl(0.2 + n++ * 0.06)}><rect x="${x}" y="${yy}" width="${S}" height="${S}" rx="14" fill="${t.sq[0]}"/>` +
+          `<image href="${b.img}" x="${x + 10}" y="${yy + 10}" width="${S - 20}" height="${S - 20}"><title>${esc(b.name)}</title></image></g>`);
+      });
+      if (extra > 0) {
+        const i = shown.length, x = 30 + (i % PER) * (S + G), yy = y + Math.floor(i / PER) * (S + G);
+        c.add(`<g class="p" ${dl(0.2 + n++ * 0.06)}><rect x="${x}" y="${yy}" width="${S}" height="${S}" rx="14" fill="${t.sq[0]}"/>` +
+          c.text(x + S / 2, yy + S / 2 + 9, `+${extra}`, { size: 26, bold: true, fill: t.accent, anchor: 'middle' }) + '</g>');
+      }
+      y += Math.ceil((shown.length + (extra > 0 ? 1 : 0)) / PER) * (S + G) + 10;
+    }
+    return c;
+  },
+
   stats(th) {
     const items = [['commits', data.commits], ['PRs', data.pullRequests], ['issues', data.issues], ['estrelas', data.stars], ['repos', data.repos]];
     const c = new Card(th, 630, 420, `Estatísticas: ${items.map(([k, v]) => `${v} ${k}`).join(', ')}${SAMPLE ? ' (dados de exemplo)' : ''}`), { t } = c;
@@ -394,7 +425,7 @@ for (const f of await readdir(out)) if (f.endsWith('.svg')) await rm(new URL(f, 
 const labels = {};
 // Cards da página. Também existem: stats, languages, streak e footer.
 const SHOW = ['header', 'about', 'stack', 'projects'];
-const active = Object.entries(CARDS).filter(([name]) => SHOW.includes(name) || /^(link|project)-/.test(name));
+const active = Object.entries(CARDS).filter(([name]) => SHOW.includes(name) || /^(link|project)-/.test(name) || (name === 'badges' && hasBadges));
 for (const [name, draw] of active) for (const th of ['light', 'dark']) {
   const card = draw(th);
   labels[name] = card.label;
@@ -418,5 +449,7 @@ await writeFile(new URL('README.md', root), [
   ...SHOW.map((n) => block(pic(n, '100%'))),
   ...rows.map((r) => block(...r.items)),
   block(...cfg.links.slice(0, 5).map((l, i) => pic(`link-${i + 1}`, `${Math.floor(94 / Math.min(cfg.links.length, 5))}%`, l.url))),
+  // Emblemas no fim da página, abaixo dos links.
+  ...(hasBadges ? [block(pic('badges', '100%'))] : []),
 ].join('\n'));
 console.log(`${active.length * 2} cards gravados${SAMPLE ? ' com dados de exemplo' : ''}.`);
