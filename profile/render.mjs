@@ -109,6 +109,7 @@ const LINE_ICONS = {
   linkedin: '<rect x="2" y="2" width="20" height="20" rx="3"/><path d="M7 10.5V17M7 7v.01M11.5 17v-6.500M11.500 13.500c0-4 5.500-4 5.500 0V17"/>',
   globe: '<circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2c6 6 6 14 0 20M12 2c-6 6-6 14 0 20"/>',
   email: '<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m3 6 9 7 9-7"/>',
+  trailhead: '<path d="M3 20 10 7l4 7 2-3 5 9Z"/><path d="M10 7V3l3 1-3 1"/>',
   default: '<rect x="3" y="3" width="18" height="18" rx="3"/><path d="m8 9 3 3-3 3M13 15h4"/>',
 };
 
@@ -379,7 +380,7 @@ cfg.projects.forEach((p, i) => {
     return c;
   };
 });
-cfg.links.slice(0, 4).forEach((l, i) => {
+cfg.links.slice(0, 5).forEach((l, i) => {
   CARDS[`link-${i + 1}`] = (th) => {
     const c = new Card(th, 300, 84, l.name), { t } = c, size = fit(l.name, 26, 190), w = 34 + 14 + l.name.length * size * CW, x = (300 - w) / 2;
     c.add(`<g class="p" ${dl(0.2 + i * 0.25)}>${c.icon(l.icon, x, 25, 34, t.accent)}</g>`, c.text(x + 48, 51, l.name, { size, bold: true }));
@@ -416,6 +417,6 @@ await writeFile(new URL('README.md', root), [
   '<!-- Gerado por profile/render.mjs. Edite só profile/config.json. -->\n',
   ...SHOW.map((n) => block(pic(n, '100%'))),
   ...rows.map((r) => block(...r.items)),
-  block(...cfg.links.slice(0, 4).map((l, i) => pic(`link-${i + 1}`, '23%', l.url))),
+  block(...cfg.links.slice(0, 5).map((l, i) => pic(`link-${i + 1}`, `${Math.floor(94 / Math.min(cfg.links.length, 5))}%`, l.url))),
 ].join('\n'));
 console.log(`${active.length * 2} cards gravados${SAMPLE ? ' com dados de exemplo' : ''}.`);
