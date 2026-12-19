@@ -7,6 +7,10 @@
   "photo": "profile/avatar.png",
   "about": [
     {
+      "message": "estudando Salesforce: Apex, LWC e APIs",
+      "date": "dez 2026"
+    },
+    {
       "message": "construindo CRMs e SaaS de ponta a ponta",
       "date": "hoje"
     },
