@@ -36,8 +36,9 @@
 </p>
 
 <p align="center">
-  <a href="https://www.linkedin.com/in/durvaldmf/"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-1-dark.svg"><img src="profile/cards/link-1-light.svg" width="23%" alt="LinkedIn"></picture></a>
-  <a href="https://durvaldevelop.vercel.app/"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-2-dark.svg"><img src="profile/cards/link-2-light.svg" width="23%" alt="Portfólio"></picture></a>
-  <a href="https://www.instagram.com/durvaldmf/"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-3-dark.svg"><img src="profile/cards/link-3-light.svg" width="23%" alt="Instagram"></picture></a>
-  <a href="https://leetcode.com/u/durvalfilho/"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-4-dark.svg"><img src="profile/cards/link-4-light.svg" width="23%" alt="LeetCode"></picture></a>
+  <a href="https://www.linkedin.com/in/durvaldmf/"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-1-dark.svg"><img src="profile/cards/link-1-light.svg" width="18%" alt="LinkedIn"></picture></a>
+  <a href="https://durvaldevelop.vercel.app/"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-2-dark.svg"><img src="profile/cards/link-2-light.svg" width="18%" alt="Portfólio"></picture></a>
+  <a href="https://www.instagram.com/durvaldmf/"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-3-dark.svg"><img src="profile/cards/link-3-light.svg" width="18%" alt="Instagram"></picture></a>
+  <a href="https://leetcode.com/u/durvalfilho/"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-4-dark.svg"><img src="profile/cards/link-4-light.svg" width="18%" alt="LeetCode"></picture></a>
+  <a href="https://www.salesforce.com/trailblazer/durvalfilho"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-5-dark.svg"><img src="profile/cards/link-5-light.svg" width="18%" alt="Trailhead"></picture></a>
 </p>
