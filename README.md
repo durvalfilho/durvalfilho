@@ -42,3 +42,7 @@
   <a href="https://leetcode.com/u/durvalfilho/"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-4-dark.svg"><img src="profile/cards/link-4-light.svg" width="18%" alt="LeetCode"></picture></a>
   <a href="https://www.salesforce.com/trailblazer/durvalfilho"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-5-dark.svg"><img src="profile/cards/link-5-light.svg" width="18%" alt="Trailhead"></picture></a>
 </p>
+
+<p align="center">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/badges-dark.svg"><img src="profile/cards/badges-light.svg" width="100%" alt="Emblemas: LeetCode 4, Salesforce Trailhead 17"></picture>
+</p>
