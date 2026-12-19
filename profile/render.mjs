@@ -424,8 +424,8 @@ await mkdir(out, { recursive: true });
 for (const f of await readdir(out)) if (f.endsWith('.svg')) await rm(new URL(f, out));
 const labels = {};
 // Cards da página. Também existem: stats, languages, streak e footer.
-const SHOW = ['header', 'about', 'stack', ...(hasBadges ? ['badges'] : []), 'projects'];
-const active = Object.entries(CARDS).filter(([name]) => SHOW.includes(name) || /^(link|project)-/.test(name));
+const SHOW = ['header', 'about', 'stack', 'projects'];
+const active = Object.entries(CARDS).filter(([name]) => SHOW.includes(name) || /^(link|project)-/.test(name) || (name === 'badges' && hasBadges));
 for (const [name, draw] of active) for (const th of ['light', 'dark']) {
   const card = draw(th);
   labels[name] = card.label;
@@ -449,5 +449,7 @@ await writeFile(new URL('README.md', root), [
   ...SHOW.map((n) => block(pic(n, '100%'))),
   ...rows.map((r) => block(...r.items)),
   block(...cfg.links.slice(0, 5).map((l, i) => pic(`link-${i + 1}`, `${Math.floor(94 / Math.min(cfg.links.length, 5))}%`, l.url))),
+  // Emblemas no fim da página, abaixo dos links.
+  ...(hasBadges ? [block(pic('badges', '100%'))] : []),
 ].join('\n'));
 console.log(`${active.length * 2} cards gravados${SAMPLE ? ' com dados de exemplo' : ''}.`);
