@@ -269,7 +269,7 @@ const CARDS = {
   },
 
   badges(th) {
-    const S = 113, G = 10, PER = 10, ROWS = 2, src = BADGE_SOURCES.filter(([k]) => badges[k]?.items?.length);
+    const S = 113, G = 10, PER = 10, ROWS = 50, src = BADGE_SOURCES.filter(([k]) => badges[k]?.items?.length);
     const total = src.reduce((a, [k]) => a + badges[k].total, 0);
     const height = src.reduce((h, [k]) => h + 34 + Math.min(ROWS, Math.ceil(Math.min(badges[k].items.length, PER * ROWS) / PER)) * (S + G) + 10, 80) + 8;
     const c = new Card(th, 1280, height, `Emblemas: ${src.map(([k, name]) => `${name} ${badges[k].total}`).join(', ')}`), { t } = c;
