@@ -9,7 +9,7 @@ const cfg = JSON.parse(await readFile(new URL('config.json', here), 'utf8'));
 const users = cfg.badges ?? {};
 const old = existsSync(file) ? JSON.parse(await readFile(file, 'utf8')) : {};
 const UA = 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131 Safari/537.36';
-const MAX = 40; // por fonte; o card mostra até 20 e conta o resto
+const MAX = 500; // por fonte; o card mostra até 20 e conta o resto
 
 async function gql(url, query, variables, headers = {}) {
   const res = await fetch(url, {
