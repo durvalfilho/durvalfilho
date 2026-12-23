@@ -72,7 +72,12 @@ for (const [key, run] of Object.entries(SOURCES)) {
   try {
     const s = await run(users[key]);
     s.items = s.items.slice(0, MAX);
-    for (const b of s.items) b.img = await image(b.src);
+    // Uma imagem recusada não derruba a fonte inteira; ela é tentada de novo na próxima execução.
+    for (const b of s.items) {
+      try { b.img = await image(b.src); }
+      catch (e) { console.log(`${key}: "${b.name}" sem imagem (${e.message})`); }
+    }
+    s.items = s.items.filter((b) => b.img);
     data[key] = s;
     console.log(`${key}: ${s.total} emblemas.`);
   } catch (e) {
