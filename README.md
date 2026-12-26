@@ -44,5 +44,5 @@
 </p>
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/badges-dark.svg"><img src="profile/cards/badges-light.svg" width="100%" alt="Emblemas: LeetCode 9, Salesforce Trailhead 57"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/badges-dark.svg"><img src="profile/cards/badges-light.svg" width="100%" alt="Emblemas: LeetCode 9, Salesforce Trailhead 70"></picture>
 </p>
